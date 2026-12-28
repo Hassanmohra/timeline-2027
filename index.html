@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>2027 ♾️</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #151926 0%, #07080c 70%);
+      color: #f5f5f7;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      padding: 20px;
+    }
+    .card {
+      width: min(92vw, 420px);
+      padding: 36px 26px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      text-align: center;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+    .timeline {
+      font-size: 15px;
+      letter-spacing: 1px;
+      opacity: 0.85;
+      margin-bottom: 18px;
+    }
+    .counter {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin: 10px 0 28px;
+      color: #ffffff;
+    }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 14px 24px;
+      border-radius: 16px;
+      background: #f5f5f7;
+      color: #07080c;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .btn:active {
+      transform: scale(0.98);
+      opacity: 0.9;
+    }
+    .note {
+      margin-top: 16px;
+      font-size: 12px;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="timeline">25/12/2025 ──▶ 2027 ♾️</div>
+    <div class="counter" id="counter">...</div>
+    <a class="btn" href="https://drive.google.com/file/d/1eC8klLHi88GEQn_2qbz2lboyiwogseE6/view?usp=sharing" target="_blank" rel="noopener noreferrer">اضغط هنا</a>
+    <div class="note">افتحه بالصوت وعلى شاشة كاملة</div>
+  </div>
+  <script>
+    const start = new Date("2025-12-25T00:00:00");
+    const el = document.getElementById("counter");
+    function tick() {
+      const diff = Math.max(0, Date.now() - start.getTime());
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      el.textContent = `${days}d · ${hours}h · ${mins}m`;
+    }
+    tick();
+    setInterval(tick, 60000);
+  </script>
+</body>
+</html>
