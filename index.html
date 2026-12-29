@@ -20,7 +20,6 @@
       cursor: crosshair;
     }
 
-    /* ألوان شفق وسديم مضيئة */
     .aurora {
       position: fixed;
       inset: -25%;
@@ -66,7 +65,6 @@
       100% { transform: translate(65px, -50px) scale(1.18); }
     }
 
-    /* طبقات الكانفس: النجوم + البالونات + الشرارات */
     canvas.layer {
       position: fixed;
       inset: 0;
@@ -76,7 +74,6 @@
     #balloonCanvas { z-index: 2; }
     #sparkCanvas   { z-index: 4; }
 
-    /* إطار نيون متحرك حول الكرت */
     .card-wrap {
       position: relative;
       z-index: 3;
@@ -200,9 +197,10 @@
       display: block;
       width: 100%;
       padding: 16px 24px;
+      border: none;
       border-radius: 18px;
       overflow: hidden;
-      text-decoration: none;
+      font-family: inherit;
       font-size: 17px;
       font-weight: 800;
       color: #05070c;
@@ -210,7 +208,8 @@
       background-size: 240% 240%;
       animation: borderFlow 5s ease infinite;
       box-shadow: 0 14px 40px rgba(244, 114, 182, 0.32), 0 0 28px rgba(56, 189, 248, 0.22);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.25s ease;
+      cursor: pointer;
     }
     .btn::after {
       content: "";
@@ -224,11 +223,21 @@
       0%        { transform: translateX(-100%); }
       60%, 100% { transform: translateX(125%); }
     }
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       transform: translateY(-2px) scale(1.015);
       box-shadow: 0 18px 46px rgba(56, 189, 248, 0.42);
     }
-    .btn:active { transform: scale(0.98); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+
+    .btn:disabled {
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(248, 250, 252, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: none;
+      animation: none;
+      cursor: not-allowed;
+    }
+    .btn:disabled::after { display: none; }
 
     .note {
       margin-top: 16px;
@@ -278,38 +287,85 @@
         <div class="box"><div class="num" id="s">00</div><div class="unit">ثانية</div></div>
       </div>
 
-      <a
-        class="btn"
-        href="https://drive.google.com/file/d/1eC8klLHi88GEQn_2qbz2lboyiwogseE6/view?usp=sharing"
-        target="_blank"
-        rel="noopener noreferrer"
-      >اضغط هنا ✨</a>
+      <button id="giftBtn" class="btn" type="button" disabled>مقفول حتى 2027 🔒</button>
 
-      <div class="note">افتحه بالصوت وعلى شاشة كاملة • انقر لإطلاق نجوم</div>
+      <div class="note" id="noteText">يُفتح تلقائياً عند انتهاء العدّاد • انقر لإطلاق نجوم</div>
     </section>
   </main>
 
   <script>
-    // العدّاد التنازلي نحو 1/1/2027
-    const target = new Date("2027-01-01T00:00:00").getTime();
-    const pad = n => String(n).padStart(2, "0");
+    const DRIVE_URL = "https://drive.google.com/file/d/1eC8klLHi88GEQn_2qbz2lboyiwogseE6/view?usp=sharing";
+    const TARGET_TIME = new Date(2027, 0, 1, 0, 0, 0).getTime();
 
-    function updateCountdown() {
-      const diff = target - Date.now();
-      if (diff <= 0) {
-        document.getElementById("statusLabel").textContent = "أهلاً 2027 ✨💖";
-        ["d", "h", "m", "s"].forEach(id => (document.getElementById(id).textContent = "00"));
+    const giftBtn = document.getElementById("giftBtn");
+    const statusLabel = document.getElementById("statusLabel");
+    const noteText = document.getElementById("noteText");
+    const dEl = document.getElementById("d");
+    const hEl = document.getElementById("h");
+    const mEl = document.getElementById("m");
+    const sEl = document.getElementById("s");
+
+    const pad = n => String(n).padStart(2, "0");
+    let unlocked = false;
+    let countdownTimer = null;
+
+    function openGift() {
+      if (!unlocked) return;
+      const win = window.open(DRIVE_URL, "_blank", "noopener,noreferrer");
+      if (!win) {
+        window.location.href = DRIVE_URL;
+      }
+    }
+
+    giftBtn.addEventListener("click", () => {
+      if (!unlocked) {
+        const rect = giftBtn.getBoundingClientRect();
+        spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
         return;
       }
-      document.getElementById("d").textContent = pad(Math.floor(diff / 86400000));
-      document.getElementById("h").textContent = pad(Math.floor((diff % 86400000) / 3600000));
-      document.getElementById("m").textContent = pad(Math.floor((diff % 3600000) / 60000));
-      document.getElementById("s").textContent = pad(Math.floor((diff % 60000) / 1000));
-    }
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
+      openGift();
+    });
 
-    // إعداد الكانفسات
+    function unlockAndLaunch() {
+      if (unlocked) return;
+      unlocked = true;
+      clearInterval(countdownTimer);
+
+      statusLabel.textContent = "أهلاً 2027 ✨💖";
+      dEl.textContent = "00";
+      hEl.textContent = "00";
+      mEl.textContent = "00";
+      sEl.textContent = "00";
+
+      giftBtn.disabled = false;
+      giftBtn.textContent = "اضغط هنا ✨";
+      noteText.textContent = "تم الفتح تلقائياً • إذا لم تفتح النافذة اضغط الزر";
+
+      spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 65);
+
+      const popup = window.open(DRIVE_URL, "_blank", "noopener,noreferrer");
+      if (popup) {
+        noteText.textContent = "افتحه بالصوت وعلى شاشة كاملة • انقر لإطلاق نجوم";
+      }
+    }
+
+    function updateCountdown() {
+      const diff = TARGET_TIME - Date.now();
+      if (diff <= 0) {
+        unlockAndLaunch();
+        return;
+      }
+
+      dEl.textContent = pad(Math.floor(diff / 86400000));
+      hEl.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+      mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
+      sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
+    }
+
+    updateCountdown();
+    countdownTimer = setInterval(updateCountdown, 1000);
+
+    // مشهد النجوم والبالونات والشرارات
     const starsCanvas = document.getElementById("starsCanvas");
     const balloonCanvas = document.getElementById("balloonCanvas");
     const sparkCanvas = document.getElementById("sparkCanvas");
@@ -328,7 +384,6 @@
         y: randomY ? Math.random() * H : H + r * 2 + Math.random() * 140,
         r,
         vy: Math.random() * 0.65 + 0.35,
-        swayAmp: Math.random() * 1.2 + 0.4,
         swaySpeed: Math.random() * 0.015 + 0.008,
         phase: Math.random() * Math.PI * 2,
         color: palette[Math.floor(Math.random() * 4)],
@@ -410,7 +465,6 @@
       ctx.save();
       ctx.globalAlpha = b.alpha;
 
-      // خيط البالون
       ctx.beginPath();
       ctx.moveTo(x, y + b.r * 1.15);
       ctx.quadraticCurveTo(x - swayX * 0.6, y + b.r * 2.2, x + swayX * 0.4, y + b.r * 3.3);
@@ -418,7 +472,6 @@
       ctx.lineWidth = 1.1;
       ctx.stroke();
 
-      // جسم البالون
       const grad = ctx.createRadialGradient(x - b.r * 0.32, y - b.r * 0.35, b.r * 0.1, x, y, b.r * 1.2);
       grad.addColorStop(0, "#ffffff");
       grad.addColorStop(0.28, b.color);
@@ -431,7 +484,6 @@
       ctx.ellipse(x, y, b.r * 0.92, b.r * 1.12, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // لمعة زجاجية
       ctx.shadowBlur = 0;
       ctx.fillStyle = "rgba(255,255,255,0.45)";
       ctx.beginPath();
@@ -442,7 +494,6 @@
     }
 
     function loop() {
-      // 1. النجوم والشهب
       sCtx.clearRect(0, 0, W, H);
       for (const st of stars) {
         st.y -= st.speed;
@@ -487,7 +538,6 @@
         sCtx.restore();
       }
 
-      // 2. البالونات المضيئة
       bCtx.clearRect(0, 0, W, H);
       for (let i = 0; i < balloons.length; i++) {
         const b = balloons[i];
@@ -497,7 +547,6 @@
         if (b.y < -b.r * 4) balloons[i] = createBalloon(false);
       }
 
-      // 3. شرارات النقر
       pCtx.clearRect(0, 0, W, H);
       for (let i = sparks.length - 1; i >= 0; i--) {
         const sp = sparks[i];
