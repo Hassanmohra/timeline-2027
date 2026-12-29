@@ -6,72 +6,177 @@
   <title>2027 ♾️</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       min-height: 100vh;
       display: grid;
       place-items: center;
-      background: radial-gradient(circle at top, #151926 0%, #07080c 70%);
-      color: #f5f5f7;
+      overflow: hidden;
+      background: #05070c;
+      color: #f5f7fb;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
       padding: 20px;
+      position: relative;
     }
+
+    /* إضاءات جوية داكنة تحاكي ليل ومطر */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 45% at 50% 8%, rgba(56, 189, 248, 0.14), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 18% 85%, rgba(245, 196, 81, 0.10), transparent 70%),
+        radial-gradient(ellipse 55% 40% at 85% 80%, rgba(244, 143, 177, 0.11), transparent 70%);
+      filter: blur(18px);
+    }
+
+    /* شبكة مطر/توهج خفيفة جداً */
+    .rain {
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image: repeating-linear-gradient(
+        104deg,
+        transparent 0px,
+        transparent 18px,
+        rgba(255, 255, 255, 0.18) 19px,
+        transparent 20px
+      );
+      animation: rainMove 9s linear infinite;
+    }
+
+    @keyframes rainMove {
+      from { transform: translate3d(0, -8%, 0); }
+      to   { transform: translate3d(-4%, 8%, 0); }
+    }
+
     .card {
-      width: min(92vw, 420px);
-      padding: 36px 26px;
-      border-radius: 26px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      position: relative;
+      z-index: 2;
+      width: min(92vw, 440px);
+      padding: 34px 26px 28px;
+      border-radius: 30px;
+      background: linear-gradient(180deg, rgba(16, 21, 33, 0.78), rgba(7, 9, 15, 0.88));
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       text-align: center;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 255, 255, 0.03) inset,
+        0 0 70px rgba(56, 189, 248, 0.08);
     }
+
+    .symbol {
+      font-size: 32px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 18px rgba(245, 196, 81, 0.35));
+      animation: pulseGlow 3.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50%      { transform: scale(1.06); opacity: 1; }
+    }
+
     .timeline {
-      font-size: 15px;
-      letter-spacing: 1px;
-      opacity: 0.85;
+      direction: ltr;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 14px;
+      letter-spacing: 0.6px;
       margin-bottom: 18px;
+      flex-wrap: wrap;
     }
+
+    .y-start { color: #fff4d6; font-weight: 600; }
+    .y-25    { color: #f6c96b; text-shadow: 0 0 14px rgba(246, 201, 107, 0.25); }
+    .y-26    { color: #f3a6be; text-shadow: 0 0 14px rgba(243, 166, 190, 0.25); }
+    .y-27    { color: #67e8f9; font-weight: 700; text-shadow: 0 0 16px rgba(103, 232, 249, 0.35); }
+    .sep     { opacity: 0.4; }
+
     .counter {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      margin: 10px 0 28px;
+      direction: ltr;
+      font-size: clamp(24px, 6vw, 32px);
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 14px 16px;
+      margin: 4px 0 24px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
       color: #ffffff;
+      text-shadow: 0 0 24px rgba(255, 255, 255, 0.16);
     }
+
     .btn {
-      display: inline-block;
+      position: relative;
+      display: block;
       width: 100%;
-      padding: 14px 24px;
-      border-radius: 16px;
-      background: #f5f5f7;
-      color: #07080c;
+      padding: 15px 24px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #ffffff 0%, #dbeafe 100%);
+      color: #06080d;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 15px;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 12px 32px rgba(125, 211, 252, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px rgba(125, 211, 252, 0.32);
+    }
+
     .btn:active {
       transform: scale(0.98);
-      opacity: 0.9;
     }
+
     .note {
       margin-top: 16px;
       font-size: 12px;
-      opacity: 0.5;
+      color: rgba(245, 247, 251, 0.55);
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="timeline">25/12/2025 ──▶ 2027 ♾️</div>
+  <div class="ambient"></div>
+  <div class="rain"></div>
+
+  <main class="card">
+    <div class="symbol">♾️</div>
+
+    <div class="timeline">
+      <span class="y-start">25/12/2025</span>
+      <span class="sep">──▶</span>
+      <span class="y-25">2025 ⏳🍂</span>
+      <span class="sep">·</span>
+      <span class="y-26">2026 🥀🕊️</span>
+      <span class="sep">·</span>
+      <span class="y-27">2027 ✨💖</span>
+    </div>
+
     <div class="counter" id="counter">...</div>
-    <a class="btn" href="https://drive.google.com/file/d/1eC8klLHi88GEQn_2qbz2lboyiwogseE6/view?usp=sharing" target="_blank" rel="noopener noreferrer">اضغط هنا</a>
+
+    <a
+      class="btn"
+      href="https://drive.google.com/file/d/1eC8klLHi88GEQn_2qbz2lboyiwogseE6/view?usp=sharing"
+      target="_blank"
+      rel="noopener noreferrer"
+    >اضغط هنا</a>
+
     <div class="note">افتحه بالصوت وعلى شاشة كاملة</div>
-  </div>
+  </main>
+
   <script>
     const start = new Date("2025-12-25T00:00:00");
     const el = document.getElementById("counter");
+
     function tick() {
       const diff = Math.max(0, Date.now() - start.getTime());
       const days = Math.floor(diff / 86400000);
@@ -79,6 +184,7 @@
       const mins = Math.floor((diff % 3600000) / 60000);
       el.textContent = `${days}d · ${hours}h · ${mins}m`;
     }
+
     tick();
     setInterval(tick, 60000);
   </script>
