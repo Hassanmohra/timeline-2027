@@ -223,26 +223,54 @@
       0%        { transform: translateX(-100%); }
       60%, 100% { transform: translateX(125%); }
     }
-    .btn:hover:not(:disabled) {
+    .btn:hover:not(.is-locked) {
       transform: translateY(-2px) scale(1.015);
       box-shadow: 0 18px 46px rgba(56, 189, 248, 0.42);
     }
-    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:active:not(.is-locked) { transform: scale(0.98); }
 
-    .btn:disabled {
+    .btn.is-locked {
       background: rgba(255, 255, 255, 0.08);
-      color: rgba(248, 250, 252, 0.55);
+      color: rgba(248, 250, 252, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: none;
       animation: none;
-      cursor: not-allowed;
+      cursor: pointer;
     }
-    .btn:disabled::after { display: none; }
+    .btn.is-locked::after { display: none; }
 
     .note {
       margin-top: 16px;
       font-size: 12px;
       color: rgba(248, 250, 252, 0.6);
+    }
+
+    /* رسالة التنبيه المنبثقة */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 10;
+      padding: 14px 22px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      color: #f8fafc;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      width: min(90vw, 400px);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7), 0 0 24px rgba(56, 189, 248, 0.18);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
 
     @media (max-width: 420px) {
@@ -287,7 +315,8 @@
         <div class="box"><div class="num" id="s">00</div><div class="unit">ثانية</div></div>
       </div>
 
-      <button id="giftBtn" class="btn" type="button" disabled>مقفول حتى 2027 🔒</button>
+      <button id="giftBtn" class="btn is-locked" type="button">مقفول حتى 2027 🔒</button>
+      <div id="toast" class="toast" role="alert">يرجى الانتظار حتى 1/1/2027 حيث هو الوقت المخصص للفتح 🔒</div>
 
       <div class="note" id="noteText">يُفتح تلقائياً عند انتهاء العدّاد • انقر لإطلاق نجوم</div>
     </section>
@@ -298,6 +327,7 @@
     const TARGET_TIME = new Date(2027, 0, 1, 0, 0, 0).getTime();
 
     const giftBtn = document.getElementById("giftBtn");
+    const toast = document.getElementById("toast");
     const statusLabel = document.getElementById("statusLabel");
     const noteText = document.getElementById("noteText");
     const dEl = document.getElementById("d");
@@ -308,6 +338,15 @@
     const pad = n => String(n).padStart(2, "0");
     let unlocked = false;
     let countdownTimer = null;
+    let toastTimer = null;
+
+    function showToast() {
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3200);
+    }
 
     function openGift() {
       if (!unlocked) return;
@@ -321,6 +360,7 @@
       if (!unlocked) {
         const rect = giftBtn.getBoundingClientRect();
         spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
+        showToast();
         return;
       }
       openGift();
@@ -337,7 +377,7 @@
       mEl.textContent = "00";
       sEl.textContent = "00";
 
-      giftBtn.disabled = false;
+      giftBtn.classList.remove("is-locked");
       giftBtn.textContent = "اضغط هنا ✨";
       noteText.textContent = "تم الفتح تلقائياً • إذا لم تفتح النافذة اضغط الزر";
 
