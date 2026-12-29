@@ -12,181 +12,338 @@
       display: grid;
       place-items: center;
       overflow: hidden;
-      background: #05070c;
-      color: #f5f7fb;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: #04050a;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       padding: 20px;
       position: relative;
     }
 
-    /* إضاءات جوية داكنة تحاكي ليل ومطر */
-    .ambient {
+    /* خلفية ألوان شفق ليلي متحركة */
+    .aurora {
+      position: fixed;
+      inset: -25%;
+      z-index: 0;
+      filter: blur(80px);
+      opacity: 0.65;
+      pointer-events: none;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatBlob 14s ease-in-out infinite alternate;
+    }
+    .b1 {
+      width: 52vw; height: 52vw; max-width: 580px; max-height: 580px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.45), transparent 70%);
+      top: 5%; left: 10%;
+    }
+    .b2 {
+      width: 48vw; height: 48vw; max-width: 520px; max-height: 520px;
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.40), transparent 70%);
+      bottom: 5%; right: 8%;
+      animation-delay: -4s;
+      animation-duration: 18s;
+    }
+    .b3 {
+      width: 42vw; height: 42vw; max-width: 460px; max-height: 460px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.30), transparent 70%);
+      top: 40%; left: 45%;
+      animation-delay: -8s;
+      animation-duration: 16s;
+    }
+
+    @keyframes floatBlob {
+      0%   { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, -45px) scale(1.18); }
+    }
+
+    /* كانفس النجوم / الجزيئات المتلألئة */
+    #particles {
       position: fixed;
       inset: 0;
+      z-index: 1;
       pointer-events: none;
-      background:
-        radial-gradient(ellipse 65% 45% at 50% 8%, rgba(56, 189, 248, 0.14), transparent 70%),
-        radial-gradient(ellipse 55% 40% at 18% 85%, rgba(245, 196, 81, 0.10), transparent 70%),
-        radial-gradient(ellipse 55% 40% at 85% 80%, rgba(244, 143, 177, 0.11), transparent 70%);
-      filter: blur(18px);
     }
 
-    /* شبكة مطر/توهج خفيفة جداً */
-    .rain {
-      position: fixed;
-      inset: -20%;
-      pointer-events: none;
-      opacity: 0.14;
-      background-image: repeating-linear-gradient(
-        104deg,
-        transparent 0px,
-        transparent 18px,
-        rgba(255, 255, 255, 0.18) 19px,
-        transparent 20px
-      );
-      animation: rainMove 9s linear infinite;
+    /* إطار مضيء متحرك حول الكرت */
+    .card-wrap {
+      position: relative;
+      z-index: 2;
+      width: min(94vw, 560px);
+      padding: 2px;
+      border-radius: 32px;
+      background: linear-gradient(125deg, #38bdf8, #f472b6, #fbbf24, #38bdf8);
+      background-size: 300% 300%;
+      animation: borderFlow 7s linear infinite;
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.8),
+        0 0 60px rgba(56, 189, 248, 0.18),
+        0 0 60px rgba(244, 114, 182, 0.14);
     }
 
-    @keyframes rainMove {
-      from { transform: translate3d(0, -8%, 0); }
-      to   { transform: translate3d(-4%, 8%, 0); }
+    @keyframes borderFlow {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
     .card {
-      position: relative;
-      z-index: 2;
-      width: min(92vw, 440px);
-      padding: 34px 26px 28px;
       border-radius: 30px;
-      background: linear-gradient(180deg, rgba(16, 21, 33, 0.78), rgba(7, 9, 15, 0.88));
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      padding: 40px 28px 32px;
+      background: rgba(8, 10, 18, 0.82);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
       text-align: center;
-      box-shadow:
-        0 30px 90px rgba(0, 0, 0, 0.8),
-        0 0 0 1px rgba(255, 255, 255, 0.03) inset,
-        0 0 70px rgba(56, 189, 248, 0.08);
     }
 
+    /* رمز اللانهاية */
     .symbol {
-      font-size: 32px;
-      margin-bottom: 10px;
-      filter: drop-shadow(0 0 18px rgba(245, 196, 81, 0.35));
-      animation: pulseGlow 3.6s ease-in-out infinite;
+      font-size: 42px;
+      line-height: 1;
+      margin-bottom: 14px;
+      display: inline-block;
+      background: linear-gradient(90deg, #fbbf24, #f472b6, #38bdf8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.45));
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.1); }
     }
 
-    @keyframes pulseGlow {
-      0%, 100% { transform: scale(1); opacity: 0.9; }
-      50%      { transform: scale(1.06); opacity: 1; }
-    }
-
+    /* شريط الخط الزمني */
     .timeline {
       direction: ltr;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      font-size: 14px;
-      letter-spacing: 0.6px;
-      margin-bottom: 18px;
+      gap: 8px;
       flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      white-space: nowrap;
+    }
+    .p-start { color: #fef3c7; border-color: rgba(254, 243, 199, 0.25); }
+    .p-25    { color: #fbbf24; border-color: rgba(251, 191, 36, 0.35); box-shadow: 0 0 16px rgba(251, 191, 36, 0.14); }
+    .p-26    { color: #f472b6; border-color: rgba(244, 114, 182, 0.35); box-shadow: 0 0 16px rgba(244, 114, 182, 0.14); }
+    .p-27    { color: #38bdf8; border-color: rgba(56, 189, 248, 0.45); box-shadow: 0 0 20px rgba(56, 189, 248, 0.25); }
+    .arrow   { color: rgba(255, 255, 255, 0.35); font-size: 12px; }
+
+    .label-top {
+      font-size: 13px;
+      color: rgba(248, 250, 252, 0.65);
+      margin-bottom: 14px;
+      letter-spacing: 0.3px;
     }
 
-    .y-start { color: #fff4d6; font-weight: 600; }
-    .y-25    { color: #f6c96b; text-shadow: 0 0 14px rgba(246, 201, 107, 0.25); }
-    .y-26    { color: #f3a6be; text-shadow: 0 0 14px rgba(243, 166, 190, 0.25); }
-    .y-27    { color: #67e8f9; font-weight: 700; text-shadow: 0 0 16px rgba(103, 232, 249, 0.35); }
-    .sep     { opacity: 0.4; }
-
-    .counter {
+    /* شبكة العداد التنازلي */
+    .countdown {
       direction: ltr;
-      font-size: clamp(24px, 6vw, 32px);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .box {
+      padding: 16px 8px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .num {
+      font-size: clamp(24px, 6vw, 36px);
       font-weight: 800;
-      letter-spacing: 1px;
-      padding: 14px 16px;
-      margin: 4px 0 24px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      color: #ffffff;
-      text-shadow: 0 0 24px rgba(255, 255, 255, 0.16);
+      font-variant-numeric: tabular-nums;
+      background: linear-gradient(180deg, #ffffff 20%, #bae6fd 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.1;
+    }
+    .unit {
+      margin-top: 6px;
+      font-size: 11px;
+      color: rgba(248, 250, 252, 0.6);
+      letter-spacing: 0.5px;
     }
 
+    /* الزر بلمعة سينمائية */
     .btn {
       position: relative;
       display: block;
       width: 100%;
-      padding: 15px 24px;
+      padding: 16px 24px;
       border-radius: 18px;
-      background: linear-gradient(135deg, #ffffff 0%, #dbeafe 100%);
-      color: #06080d;
+      overflow: hidden;
       text-decoration: none;
+      font-size: 17px;
       font-weight: 800;
-      font-size: 16px;
-      box-shadow: 0 12px 32px rgba(125, 211, 252, 0.22);
+      color: #05070c;
+      background: linear-gradient(120deg, #fbbf24 0%, #f472b6 50%, #38bdf8 100%);
+      background-size: 200% 200%;
+      animation: borderFlow 5s ease infinite;
+      box-shadow: 0 14px 36px rgba(244, 114, 182, 0.28);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-
+    .btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.55) 50%, transparent 75%);
+      transform: translateX(-100%);
+      animation: shimmer 3.2s infinite;
+    }
+    @keyframes shimmer {
+      0%   { transform: translateX(-100%); }
+      60%, 100% { transform: translateX(120%); }
+    }
     .btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 16px 38px rgba(125, 211, 252, 0.32);
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 18px 44px rgba(56, 189, 248, 0.35);
     }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
+    .btn:active { transform: scale(0.98); }
 
     .note {
       margin-top: 16px;
       font-size: 12px;
-      color: rgba(245, 247, 251, 0.55);
+      color: rgba(248, 250, 252, 0.55);
+    }
+
+    @media (max-width: 420px) {
+      .card { padding: 32px 18px 26px; }
+      .countdown { gap: 8px; }
+      .box { padding: 12px 4px; border-radius: 16px; }
     }
   </style>
 </head>
 <body>
-  <div class="ambient"></div>
-  <div class="rain"></div>
+  <div class="aurora">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+  <canvas id="particles"></canvas>
 
-  <main class="card">
-    <div class="symbol">♾️</div>
+  <main class="card-wrap">
+    <section class="card">
+      <div class="symbol">♾️</div>
 
-    <div class="timeline">
-      <span class="y-start">25/12/2025</span>
-      <span class="sep">──▶</span>
-      <span class="y-25">2025 ⏳🍂</span>
-      <span class="sep">·</span>
-      <span class="y-26">2026 🥀🕊️</span>
-      <span class="sep">·</span>
-      <span class="y-27">2027 ✨💖</span>
-    </div>
+      <div class="timeline">
+        <span class="pill p-start">25/12/2025</span>
+        <span class="arrow">➜</span>
+        <span class="pill p-25">2025 ⏳🍂</span>
+        <span class="arrow">➜</span>
+        <span class="pill p-26">2026 🥀🕊️</span>
+        <span class="arrow">➜</span>
+        <span class="pill p-27">2027 ✨💖</span>
+      </div>
 
-    <div class="counter" id="counter">...</div>
+      <div class="label-top" id="statusLabel">المتبقي على بداية 2027 ✨</div>
 
-    <a
-      class="btn"
-      href="https://drive.google.com/file/d/1eC8klLHi88GEQn_2qbz2lboyiwogseE6/view?usp=sharing"
-      target="_blank"
-      rel="noopener noreferrer"
-    >اضغط هنا</a>
+      <div class="countdown" id="countdown">
+        <div class="box"><div class="num" id="d">00</div><div class="unit">يوم</div></div>
+        <div class="box"><div class="num" id="h">00</div><div class="unit">ساعة</div></div>
+        <div class="box"><div class="num" id="m">00</div><div class="unit">دقيقة</div></div>
+        <div class="box"><div class="num" id="s">00</div><div class="unit">ثانية</div></div>
+      </div>
 
-    <div class="note">افتحه بالصوت وعلى شاشة كاملة</div>
+      <a
+        class="btn"
+        href="https://drive.google.com/file/d/1eC8klLHi88GEQn_2qbz2lboyiwogseE6/view?usp=sharing"
+        target="_blank"
+        rel="noopener noreferrer"
+      >اضغط هنا ✨</a>
+
+      <div class="note">افتحه بالصوت وعلى شاشة كاملة</div>
+    </section>
   </main>
 
   <script>
-    const start = new Date("2025-12-25T00:00:00");
-    const el = document.getElementById("counter");
+    // العدّاد التنازلي نحو 1/1/2027 الساعة 00:00:00
+    const target = new Date("2027-01-01T00:00:00").getTime();
+    const pad = n => String(n).padStart(2, "0");
 
-    function tick() {
-      const diff = Math.max(0, Date.now() - start.getTime());
-      const days = Math.floor(diff / 86400000);
-      const hours = Math.floor((diff % 86400000) / 3600000);
-      const mins = Math.floor((diff % 3600000) / 60000);
-      el.textContent = `${days}d · ${hours}h · ${mins}m`;
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById("statusLabel").textContent = "أهلاً 2027 ✨💖";
+        document.getElementById("d").textContent = "00";
+        document.getElementById("h").textContent = "00";
+        document.getElementById("m").textContent = "00";
+        document.getElementById("s").textContent = "00";
+        return;
+      }
+
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById("d").textContent = pad(d);
+      document.getElementById("h").textContent = pad(h);
+      document.getElementById("m").textContent = pad(m);
+      document.getElementById("s").textContent = pad(s);
     }
 
-    tick();
-    setInterval(tick, 60000);
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // جزيئات ضوئية ناعمة تتحرك في الخلفية
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let w, h, dots = [];
+    const colors = ["#38bdf8", "#f472b6", "#fbbf24", "#ffffff"];
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      dots = Array.from({ length: 55 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: -Math.random() * 0.45 - 0.1,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        a: Math.random() * 0.7 + 0.2
+      }));
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of dots) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+        ctx.beginPath();
+        ctx.globalAlpha = p.a;
+        ctx.fillStyle = p.c;
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = p.c;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    animate();
   </script>
 </body>
 </html>
