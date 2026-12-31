@@ -1,279 +1,130 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>2027 ♾️</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عدّاد 2027 — هدية حنونة</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 20%, #0d1326 0%, #05070e 58%, #020307 100%);
+    html, body {
+      min-height: 100%;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top, #1b1838 0%, #090a14 68%, #05050a 100%);
       color: #f8fafc;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      padding: 20px;
-      position: relative;
-      cursor: crosshair;
+      overflow-x: hidden;
     }
 
-    .aurora {
-      position: fixed;
-      inset: -25%;
-      z-index: 0;
-      filter: blur(85px);
-      opacity: 0.72;
-      pointer-events: none;
-    }
-    .blob {
-      position: absolute;
-      border-radius: 50%;
-      animation: floatBlob 15s ease-in-out infinite alternate;
-    }
-    .b1 {
-      width: 56vw; height: 56vw; max-width: 620px; max-height: 620px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.48), transparent 70%);
-      top: 4%; left: 6%;
-    }
-    .b2 {
-      width: 52vw; height: 52vw; max-width: 560px; max-height: 560px;
-      background: radial-gradient(circle, rgba(244, 114, 182, 0.44), transparent 70%);
-      bottom: 2%; right: 6%;
-      animation-delay: -5s;
-      animation-duration: 19s;
-    }
-    .b3 {
-      width: 46vw; height: 46vw; max-width: 500px; max-height: 500px;
-      background: radial-gradient(circle, rgba(251, 191, 36, 0.34), transparent 70%);
-      top: 36%; left: 42%;
-      animation-delay: -9s;
-      animation-duration: 17s;
-    }
-    .b4 {
-      width: 40vw; height: 40vw; max-width: 440px; max-height: 440px;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.32), transparent 70%);
-      top: 12%; right: 24%;
-      animation-delay: -12s;
-      animation-duration: 21s;
-    }
-
-    @keyframes floatBlob {
-      0%   { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(65px, -50px) scale(1.18); }
-    }
-
-    canvas.layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-    }
-    #starsCanvas   { z-index: 1; }
-    #balloonCanvas { z-index: 2; }
-    #sparkCanvas   { z-index: 4; }
-
-    .card-wrap {
-      position: relative;
-      z-index: 3;
-      width: min(94vw, 570px);
-      padding: 2.5px;
-      border-radius: 34px;
-      background: linear-gradient(125deg, #38bdf8, #f472b6, #fbbf24, #a855f7, #38bdf8);
-      background-size: 320% 320%;
-      animation: borderFlow 7s linear infinite;
-      box-shadow:
-        0 32px 95px rgba(0, 0, 0, 0.85),
-        0 0 55px rgba(56, 189, 248, 0.22),
-        0 0 65px rgba(244, 114, 182, 0.18);
-      cursor: default;
-    }
-
-    @keyframes borderFlow {
-      0%   { background-position: 0% 50%; }
-      50%  { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    .card {
-      border-radius: 31.5px;
-      padding: 40px 28px 32px;
-      background: rgba(7, 10, 19, 0.78);
-      backdrop-filter: blur(26px);
-      -webkit-backdrop-filter: blur(26px);
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.11), transparent 55%);
-      pointer-events: none;
-    }
-
-    .symbol {
-      font-size: 44px;
-      line-height: 1;
-      margin-bottom: 14px;
-      display: inline-block;
-      background: linear-gradient(90deg, #fbbf24, #f472b6, #38bdf8, #c084fc);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.5));
-      animation: pulse 3s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1) rotate(0deg); }
-      50%      { transform: scale(1.11) rotate(2deg); }
-    }
-
-    .timeline {
-      direction: ltr;
+    body {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
+      padding: 24px;
+      position: relative;
     }
-    .pill {
-      padding: 6px 12px;
+
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(680px, 100%);
+      padding: 36px 28px;
+      border-radius: 28px;
+      background: rgba(15, 17, 34, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(14px);
+      text-align: center;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      white-space: nowrap;
-    }
-    .p-start { color: #fef3c7; border-color: rgba(254, 243, 199, 0.28); }
-    .p-25    { color: #fbbf24; border-color: rgba(251, 191, 36, 0.42); box-shadow: 0 0 18px rgba(251, 191, 36, 0.18); }
-    .p-26    { color: #f472b6; border-color: rgba(244, 114, 182, 0.42); box-shadow: 0 0 18px rgba(244, 114, 182, 0.18); }
-    .p-27    { color: #38bdf8; border-color: rgba(56, 189, 248, 0.52); box-shadow: 0 0 22px rgba(56, 189, 248, 0.28); }
-    .arrow   { color: rgba(255, 255, 255, 0.38); font-size: 12px; }
-
-    .label-top {
-      font-size: 13.5px;
-      color: rgba(248, 250, 252, 0.72);
-      margin-bottom: 14px;
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      margin-bottom: 16px;
     }
 
-    .countdown {
-      direction: ltr;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-    .box {
-      padding: 16px 8px;
-      border-radius: 20px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02));
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 25px rgba(0,0,0,0.25);
-    }
-    .num {
-      font-size: clamp(24px, 6vw, 36px);
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      background: linear-gradient(180deg, #ffffff 15%, #7dd3fc 65%, #f9a8d4 100%);
+    h1 {
+      font-size: clamp(26px, 5vw, 40px);
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, #fbbf24, #f472b6, #38bdf8);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      line-height: 1.1;
     }
+
+    .subtitle {
+      color: rgba(248, 250, 252, 0.78);
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
     .unit {
+      padding: 18px 10px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .num {
+      font-size: clamp(24px, 6vw, 38px);
+      font-weight: 800;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .label {
       margin-top: 6px;
-      font-size: 11px;
-      color: rgba(248, 250, 252, 0.65);
+      font-size: 13px;
+      color: rgba(248, 250, 252, 0.7);
+    }
+
+    .status {
+      font-size: 14px;
+      color: rgba(248, 250, 252, 0.75);
+      margin-bottom: 18px;
     }
 
     .btn {
-      position: relative;
-      display: block;
-      width: 100%;
-      padding: 16px 24px;
-      border: none;
-      border-radius: 18px;
-      overflow: hidden;
-      font-family: inherit;
-      font-size: 17px;
-      font-weight: 800;
-      color: #05070c;
-      background: linear-gradient(120deg, #fbbf24 0%, #f472b6 45%, #38bdf8 80%, #c084fc 100%);
-      background-size: 240% 240%;
-      animation: borderFlow 5s ease infinite;
-      box-shadow: 0 14px 40px rgba(244, 114, 182, 0.32), 0 0 28px rgba(56, 189, 248, 0.22);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.25s ease;
-      cursor: pointer;
-    }
-    .btn::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.62) 50%, transparent 75%);
-      transform: translateX(-100%);
-      animation: shimmer 3s infinite;
-    }
-    @keyframes shimmer {
-      0%        { transform: translateX(-100%); }
-      60%, 100% { transform: translateX(125%); }
-    }
-    .btn:hover:not(.is-locked) {
-      transform: translateY(-2px) scale(1.015);
-      box-shadow: 0 18px 46px rgba(56, 189, 248, 0.42);
-    }
-    .btn:active:not(.is-locked) { transform: scale(0.98); }
-
-    .btn.is-locked {
-      background: rgba(255, 255, 255, 0.08);
-      color: rgba(248, 250, 252, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: none;
-      animation: none;
-      cursor: pointer;
-    }
-    .btn.is-locked::after { display: none; }
-
-    .note {
-      margin-top: 16px;
-      font-size: 12px;
-      color: rgba(248, 250, 252, 0.6);
-    }
-
-    /* رسالة التنبيه المنبثقة */
-    .toast {
-      position: fixed;
-      bottom: 32px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      z-index: 10;
-      padding: 14px 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
       border-radius: 16px;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      color: #f8fafc;
-      font-size: 14px;
-      font-weight: 600;
-      text-align: center;
-      width: min(90vw, 400px);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.7), 0 0 24px rgba(56, 189, 248, 0.18);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      border: 0;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      color: #05070c;
+      background: linear-gradient(120deg, #fbbf24 0%, #f472b6 50%, #38bdf8 100%);
+      text-decoration: none;
     }
 
-    /* اللوحة الداخلية عند الفتح */
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* نافذة الهدية بعد انتهاء العدّاد */
     .gift-modal {
       position: fixed;
       inset: 0;
@@ -281,59 +132,113 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
-      background: rgba(5, 7, 14, 0.8);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      padding: 18px;
+      background: rgba(4, 5, 12, 0.78);
+      backdrop-filter: blur(10px);
     }
-    .gift-modal.show {
+
+    .gift-modal.open {
       display: flex;
     }
-    .gift-modal-wrap {
-      width: min(92vw, 440px);
-      padding: 2px;
-      border-radius: 28px;
-      background: linear-gradient(125deg, #38bdf8, #f472b6, #fbbf24, #a855f7, #38bdf8);
-      background-size: 320% 320%;
-      animation: borderFlow 7s linear infinite;
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85), 0 0 40px rgba(56, 189, 248, 0.25);
-    }
+
     .gift-modal-card {
       position: relative;
+      width: min(540px, 100%);
+      max-height: 90dvh;
+      overflow-y: auto;
+      padding: 28px 22px 24px;
       border-radius: 26px;
-      padding: 34px 24px 28px;
-      background: rgba(7, 10, 19, 0.94);
+      background: linear-gradient(165deg, rgba(24, 21, 44, 0.96), rgba(11, 12, 24, 0.98));
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.75);
       text-align: center;
+      scrollbar-width: thin;
     }
-    .gift-modal-close {
-      position: absolute;
-      top: 12px;
-      inset-inline-end: 14px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(255, 255, 255, 0.06);
-      color: #f8fafc;
-      font-size: 20px;
+
+    .gift-close {
+      position: sticky;
+      top: 0;
+      float: left;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 17, 34, 0.92);
+      color: #fff;
+      font-size: 18px;
       cursor: pointer;
+      z-index: 2;
     }
+
+    .gift-emojis {
+      font-size: 30px;
+      margin-bottom: 10px;
+      clear: both;
+    }
+
     .gift-modal-title {
       font-size: 22px;
       font-weight: 700;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
       line-height: 1.55;
       background: linear-gradient(90deg, #fbbf24, #f472b6, #38bdf8);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      white-space: pre-line;
     }
+
+    .gift-media {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .gift-photo {
+      display: block;
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .gift-audio-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .gift-audio-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .gift-audio-player {
+      width: 100%;
+      height: 36px;
+      accent-color: #f472b6;
+    }
+
     .gift-modal-text {
-      font-size: 15px;
+      font-size: 14px;
       color: rgba(248, 250, 252, 0.78);
-      margin-bottom: 22px;
-      line-height: 1.7;
+      margin-bottom: 16px;
+      line-height: 1.65;
     }
+
     .gift-modal-btn {
       display: inline-block;
       width: 100%;
@@ -345,367 +250,218 @@
       color: #05070c;
       background: linear-gradient(120deg, #fbbf24 0%, #f472b6 45%, #38bdf8 80%, #c084fc 100%);
       background-size: 240% 240%;
-      animation: borderFlow 5s ease infinite;
-      box-shadow: 0 12px 32px rgba(244, 114, 182, 0.28);
     }
 
-    @media (max-width: 420px) {
-      .card { padding: 32px 18px 26px; }
-      .countdown { gap: 8px; }
-      .box { padding: 12px 4px; border-radius: 16px; }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gift-modal-title { font-size: 19px; line-height: 1.5; }
+      .gift-photo { max-height: 170px; }
     }
   </style>
 </head>
 <body>
-  <div class="aurora">
-    <div class="blob b1"></div>
-    <div class="blob b2"></div>
-    <div class="blob b3"></div>
-    <div class="blob b4"></div>
-  </div>
+  <canvas id="fxCanvas"></canvas>
 
-  <canvas id="starsCanvas" class="layer"></canvas>
-  <canvas id="balloonCanvas" class="layer"></canvas>
-  <canvas id="sparkCanvas" class="layer"></canvas>
+  <main class="card">
+    <div class="badge">بانتظار 2027</div>
+    <h1>العدّاد التنازلي لبداية 2027</h1>
+    <p class="subtitle">الهدية مقفلة تلقائياً حتى تصل الساعة إلى 00:00 يوم 1 يناير 2027.</p>
 
-  <main class="card-wrap" id="cardWrap">
-    <section class="card">
-      <div class="symbol">♾️</div>
+    <div class="grid" aria-live="polite">
+      <div class="unit"><div class="num" id="days">00</div><div class="label">أيام</div></div>
+      <div class="unit"><div class="num" id="hours">00</div><div class="label">ساعات</div></div>
+      <div class="unit"><div class="num" id="minutes">00</div><div class="label">دقائق</div></div>
+      <div class="unit"><div class="num" id="seconds">00</div><div class="label">ثواني</div></div>
+    </div>
 
-      <div class="timeline">
-        <span class="pill p-start">25/12/2025</span>
-        <span class="arrow">➜</span>
-        <span class="pill p-25">2025 ⏳🍂</span>
-        <span class="arrow">➜</span>
-        <span class="pill p-26">2026 🥀🕊️</span>
-        <span class="arrow">➜</span>
-        <span class="pill p-27">2027 ✨💖</span>
-      </div>
-
-      <div class="label-top" id="statusLabel">المتبقي على بداية 2027 ✨</div>
-
-      <div class="countdown" id="countdown">
-        <div class="box"><div class="num" id="d">00</div><div class="unit">يوم</div></div>
-        <div class="box"><div class="num" id="h">00</div><div class="unit">ساعة</div></div>
-        <div class="box"><div class="num" id="m">00</div><div class="unit">دقيقة</div></div>
-        <div class="box"><div class="num" id="s">00</div><div class="unit">ثانية</div></div>
-      </div>
-
-      <button id="giftBtn" class="btn is-locked" type="button">مقفول حتى 2027 🔒</button>
-      <div id="toast" class="toast" role="alert">يرجى الانتظار حتى 1/1/2027 حيث هو الوقت المخصص للفتح 🔒</div>
-
-      <div class="note" id="noteText">يُفتح تلقائياً عند انتهاء العدّاد • انقر لإطلاق نجوم</div>
-    </section>
+    <p class="status" id="statusText">جاري التحقق من الوقت...</p>
+    <button type="button" class="btn" id="openGiftBtn" disabled>فتح الهدية</button>
   </main>
 
-  <!-- اللوحة الداخلية التي تظهر بعد انتهاء العدّاد والضغط على الزر -->
-  <div id="giftModal" class="gift-modal" aria-hidden="true">
-    <div class="gift-modal-wrap">
-      <div class="gift-modal-card" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle">
-        <button id="closeGiftModal" class="gift-modal-close" type="button" aria-label="إغلاق">×</button>
-        <div class="symbol" style="font-size: 38px; margin-bottom: 10px;">✨💖</div>
-        <h2 id="giftModalTitle" class="gift-modal-title">كل سنة وإنتِ سالمة يا حنونة ! داخلين على سنة 2027 وحبيت أعايدك وأقلك إنك من أعز الناس وأطيب الصحاب اللي عرفتهم بحياتي. الله يسعدك ويوفقك، ويجعلها سنة فرح وراحة بال وفاتحة خير عليكِ، ويحققلك كل اللي بتتمنيه يا أعز انسانة عرفتها بحياتي 🫶💕🫂</h2>
-        <p class="gift-modal-text">الهدية بانتظارك بالداخل</p>
-        <a id="watchVideoLink" class="gift-modal-btn" href="https://drive.google.com/file/d/1eC8klLHi88GEQn_2qbz2lboyiwogseE6/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-          للمشاهدة اضغط هنا ✨
-        </a>
+  <div class="gift-modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="giftModalTitle">
+    <div class="gift-modal-card">
+      <button type="button" class="gift-close" id="closeGiftBtn" aria-label="إغلاق">×</button>
+
+      <div class="gift-emojis">💖 ✨</div>
+
+      <h2 class="gift-modal-title" id="giftModalTitle">كل سنة وإنتِ سالمة يا حنونة ! داخلين على سنة 2027 وحبيت أعايدك وأقلك إنك من أعز الناس وأطيب الصحاب اللي عرفتهم بحياتي. الله يسعدك ويوفقك، ويجعلها سنة فرح وراحة بال وفاتحة خير عليكِ، ويحققلك كل اللي بتتمنيه يا أعز انسانة عرفتها بحياتي 🫶💕🫂</h2>
+
+      <!-- الصورة والشريط الصوتي تحت الكلام مباشرة دون تغطية -->
+      <div class="gift-media">
+        <img
+          src="./haneen-collage.jpg"
+          alt="صورة تذكارية لحنونة"
+          class="gift-photo"
+          loading="lazy"
+        />
+
+        <div class="gift-audio-box">
+          <button type="button" class="gift-audio-btn" id="giftAudioBtn">▶ تشغيل المقطع الصوتي</button>
+          <audio
+            id="giftAudio"
+            class="gift-audio-player"
+            src="./gift-audio.mp3"
+            preload="metadata"
+            controls
+          ></audio>
+        </div>
       </div>
+
+      <p class="gift-modal-text">الهدية بانتظارك بالداخل</p>
+
+      <a
+        href="PUT_GOOGLE_DRIVE_VIDEO_LINK_HERE"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="gift-modal-btn"
+        id="driveGiftLink"
+      >
+        للمشاهدة اضغط هنا ✨
+      </a>
     </div>
   </div>
 
   <script>
-    const DRIVE_URL = "https://drive.google.com/file/d/1eC8klLHi88GEQn_2qbz2lboyiwogseE6/view?usp=sharing";
-    const TARGET_TIME = new Date(2027, 0, 1, 0, 0, 0).getTime();
+    const TARGET_TIME = new Date("2027-01-01T00:00:00").getTime();
+    const DRIVE_GIFT_URL = "PUT_GOOGLE_DRIVE_VIDEO_LINK_HERE";
 
-    const giftBtn = document.getElementById("giftBtn");
-    const toast = document.getElementById("toast");
-    const statusLabel = document.getElementById("statusLabel");
-    const noteText = document.getElementById("noteText");
-    const dEl = document.getElementById("d");
-    const hEl = document.getElementById("h");
-    const mEl = document.getElementById("m");
-    const sEl = document.getElementById("s");
-
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    const statusText = document.getElementById("statusText");
+    const openGiftBtn = document.getElementById("openGiftBtn");
     const giftModal = document.getElementById("giftModal");
-    const closeGiftModal = document.getElementById("closeGiftModal");
-    const watchVideoLink = document.getElementById("watchVideoLink");
-    watchVideoLink.href = DRIVE_URL;
+    const closeGiftBtn = document.getElementById("closeGiftBtn");
+    const driveGiftLink = document.getElementById("driveGiftLink");
+    const giftAudio = document.getElementById("giftAudio");
+    const giftAudioBtn = document.getElementById("giftAudioBtn");
 
-    const pad = n => String(n).padStart(2, "0");
+    if (driveGiftLink && DRIVE_GIFT_URL.startsWith("http")) {
+      driveGiftLink.href = DRIVE_GIFT_URL;
+    }
+
     let unlocked = false;
-    let countdownTimer = null;
-    let toastTimer = null;
 
-    function showToast() {
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove("show");
-      }, 3200);
+    function pad(n) {
+      return String(Math.max(0, n)).padStart(2, "0");
+    }
+
+    function launchExtraCelebration() {
+      const colors = ["#fbbf24", "#f472b6", "#38bdf8", "#c084fc", "#34d399"];
+      const count = 56;
+
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("span");
+        const angle = (Math.PI * 2 * i) / count;
+        const distance = 110 + Math.random() * 210;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 50;
+
+        piece.textContent = i % 4 === 0 ? "🎉" : (i % 2 === 0 ? "✨" : "✦");
+        piece.style.position = "fixed";
+        piece.style.left = "50%";
+        piece.style.top = "50%";
+        piece.style.color = colors[i % colors.length];
+        piece.style.fontSize = (13 + Math.random() * 14) + "px";
+        piece.style.pointerEvents = "none";
+        piece.style.zIndex = "30";
+        piece.style.transition = "transform 1.25s cubic-bezier(.16,.84,.44,1), opacity 1.25s ease";
+
+        document.body.appendChild(piece);
+        requestAnimationFrame(() => {
+          piece.style.transform = `translate(${tx}px, ${ty}px) scale(1.3)`;
+          piece.style.opacity = "0";
+        });
+        setTimeout(() => piece.remove(), 1300);
+      }
     }
 
     function openGiftModal() {
-      giftModal.classList.add("show");
-      giftModal.setAttribute("aria-hidden", "false");
+      giftModal.classList.add("open");
+      launchExtraCelebration();
     }
 
-    function hideGiftModal() {
-      giftModal.classList.remove("show");
-      giftModal.setAttribute("aria-hidden", "true");
-    }
-
-    giftBtn.addEventListener("click", () => {
-      const rect = giftBtn.getBoundingClientRect();
-      spawnBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
-      if (!unlocked) {
-        showToast();
-        return;
+    function closeGiftModal() {
+      giftModal.classList.remove("open");
+      if (giftAudio) {
+        giftAudio.pause();
+        giftAudio.currentTime = 0;
       }
-      openGiftModal();
-    });
-
-    closeGiftModal.addEventListener("click", hideGiftModal);
-    giftModal.addEventListener("click", (e) => {
-      if (e.target === giftModal) hideGiftModal();
-    });
+      if (giftAudioBtn) {
+        giftAudioBtn.textContent = "▶ تشغيل المقطع الصوتي";
+      }
+    }
 
     function unlockAndLaunch() {
       if (unlocked) return;
       unlocked = true;
-      clearInterval(countdownTimer);
-
-      statusLabel.textContent = "أهلاً 2027 ✨💖";
-      dEl.textContent = "00";
-      hEl.textContent = "00";
-      mEl.textContent = "00";
-      sEl.textContent = "00";
-
-      giftBtn.classList.remove("is-locked");
-      giftBtn.textContent = "اضغط هنا ✨";
-      noteText.textContent = "تم الفتح تلقائياً • اضغط الزر لعرض الرسالة والمشاهدة";
-
-      spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 65);
+      openGiftBtn.disabled = false;
+      statusText.textContent = "وصلنا 2027! الهدية أصبحت متاحة.";
+      openGiftModal();
     }
 
     function updateCountdown() {
       const diff = TARGET_TIME - Date.now();
       if (diff <= 0) {
+        daysEl.textContent = "00";
+        hoursEl.textContent = "00";
+        minutesEl.textContent = "00";
+        secondsEl.textContent = "00";
         unlockAndLaunch();
         return;
       }
 
-      dEl.textContent = pad(Math.floor(diff / 86400000));
-      hEl.textContent = pad(Math.floor((diff % 86400000) / 3600000));
-      mEl.textContent = pad(Math.floor((diff % 3600000) / 60000));
-      sEl.textContent = pad(Math.floor((diff % 60000) / 1000));
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff / 3600000) % 24);
+      const m = Math.floor((diff / 60000) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      daysEl.textContent = pad(d);
+      hoursEl.textContent = pad(h);
+      minutesEl.textContent = pad(m);
+      secondsEl.textContent = pad(s);
+      statusText.textContent = "الهدية ستُفتح تلقائياً عند منتصف الليل.";
     }
 
-    updateCountdown();
-    countdownTimer = setInterval(updateCountdown, 1000);
+    if (giftAudio && giftAudioBtn) {
+      giftAudioBtn.addEventListener("click", async () => {
+        if (giftAudio.paused) {
+          try {
+            await giftAudio.play();
+            giftAudioBtn.textContent = "⏸ إيقاف المقطع الصوتي";
+          } catch (_) {
+            giftAudioBtn.textContent = "استخدم شريط الصوت بالأسفل";
+          }
+        } else {
+          giftAudio.pause();
+          giftAudioBtn.textContent = "▶ تشغيل المقطع الصوتي";
+        }
+      });
 
-    // مشهد النجوم والبالونات والشرارات
-    const starsCanvas = document.getElementById("starsCanvas");
-    const balloonCanvas = document.getElementById("balloonCanvas");
-    const sparkCanvas = document.getElementById("sparkCanvas");
-    const sCtx = starsCanvas.getContext("2d");
-    const bCtx = balloonCanvas.getContext("2d");
-    const pCtx = sparkCanvas.getContext("2d");
+      giftAudio.addEventListener("play", () => {
+        giftAudioBtn.textContent = "⏸ إيقاف المقطع الصوتي";
+      });
 
-    const palette = ["#38bdf8", "#f472b6", "#fbbf24", "#c084fc", "#ffffff", "#67e8f9"];
-    let W = 0, H = 0, stars = [], balloons = [], sparks = [], meteors = [];
-    let pointerX = 0, pointerY = 0;
+      giftAudio.addEventListener("pause", () => {
+        if (giftAudio.currentTime < giftAudio.duration) {
+          giftAudioBtn.textContent = "▶ تشغيل المقطع الصوتي";
+        }
+      });
 
-    function createBalloon(randomY = false) {
-      const r = Math.random() * 18 + 16;
-      return {
-        x: Math.random() * W,
-        y: randomY ? Math.random() * H : H + r * 2 + Math.random() * 140,
-        r,
-        vy: Math.random() * 0.65 + 0.35,
-        swaySpeed: Math.random() * 0.015 + 0.008,
-        phase: Math.random() * Math.PI * 2,
-        color: palette[Math.floor(Math.random() * 4)],
-        alpha: Math.random() * 0.35 + 0.28
-      };
-    }
-
-    function initScene() {
-      W = starsCanvas.width = balloonCanvas.width = sparkCanvas.width = window.innerWidth;
-      H = starsCanvas.height = balloonCanvas.height = sparkCanvas.height = window.innerHeight;
-
-      const starCount = Math.min(340, Math.floor((W * H) / 4800));
-      stars = Array.from({ length: starCount }, () => ({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        r: Math.random() * 2.1 + 0.35,
-        speed: Math.random() * 0.28 + 0.05,
-        twinkle: Math.random() * Math.PI * 2,
-        twinkleSpeed: Math.random() * 0.04 + 0.01,
-        color: palette[Math.floor(Math.random() * palette.length)],
-        depth: Math.random() * 1.4 + 0.4,
-        isStarShape: Math.random() < 0.14
-      }));
-
-      balloons = Array.from({ length: 16 }, () => createBalloon(true));
-    }
-
-    function spawnMeteor() {
-      meteors.push({
-        x: Math.random() * W * 0.9,
-        y: Math.random() * H * 0.35,
-        vx: -(Math.random() * 6 + 6),
-        vy: Math.random() * 3.5 + 3,
-        life: 1,
-        color: palette[Math.floor(Math.random() * 3)]
+      giftAudio.addEventListener("ended", () => {
+        giftAudioBtn.textContent = "▶ إعادة تشغيل المقطع";
       });
     }
 
-    function spawnBurst(x, y, count = 26) {
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
-        const speed = Math.random() * 5.2 + 1.5;
-        sparks.push({
-          x, y,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.2,
-          r: Math.random() * 3.2 + 1.2,
-          color: palette[Math.floor(Math.random() * palette.length)],
-          life: 1,
-          decay: Math.random() * 0.02 + 0.015
-        });
-      }
-    }
-
-    function drawFourPointStar(ctx, x, y, r, color, alpha) {
-      ctx.save();
-      ctx.translate(x, y);
-      ctx.globalAlpha = alpha;
-      ctx.fillStyle = color;
-      ctx.shadowBlur = 10;
-      ctx.shadowColor = color;
-      ctx.beginPath();
-      for (let i = 0; i < 8; i++) {
-        const rad = i % 2 === 0 ? r * 2.1 : r * 0.55;
-        const a = (i * Math.PI) / 4;
-        if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
-        else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
-      }
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    }
-
-    function drawBalloon(ctx, b) {
-      const swayX = Math.sin(b.phase) * 10;
-      const x = b.x + swayX;
-      const y = b.y;
-
-      ctx.save();
-      ctx.globalAlpha = b.alpha;
-
-      ctx.beginPath();
-      ctx.moveTo(x, y + b.r * 1.15);
-      ctx.quadraticCurveTo(x - swayX * 0.6, y + b.r * 2.2, x + swayX * 0.4, y + b.r * 3.3);
-      ctx.strokeStyle = "rgba(255,255,255,0.35)";
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
-
-      const grad = ctx.createRadialGradient(x - b.r * 0.32, y - b.r * 0.35, b.r * 0.1, x, y, b.r * 1.2);
-      grad.addColorStop(0, "#ffffff");
-      grad.addColorStop(0.28, b.color);
-      grad.addColorStop(1, "rgba(10,14,28,0.25)");
-
-      ctx.shadowBlur = 24;
-      ctx.shadowColor = b.color;
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.ellipse(x, y, b.r * 0.92, b.r * 1.12, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = "rgba(255,255,255,0.45)";
-      ctx.beginPath();
-      ctx.ellipse(x - b.r * 0.34, y - b.r * 0.42, b.r * 0.18, b.r * 0.36, -0.45, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
-    }
-
-    function loop() {
-      sCtx.clearRect(0, 0, W, H);
-      for (const st of stars) {
-        st.y -= st.speed;
-        st.twinkle += st.twinkleSpeed;
-        if (st.y < -12) { st.y = H + 12; st.x = Math.random() * W; }
-
-        const px = st.x + pointerX * 14 * st.depth;
-        const py = st.y + pointerY * 14 * st.depth;
-        const alpha = 0.35 + 0.65 * Math.abs(Math.sin(st.twinkle));
-
-        if (st.isStarShape) {
-          drawFourPointStar(sCtx, px, py, st.r * 1.15, st.color, alpha);
-        } else {
-          sCtx.save();
-          sCtx.globalAlpha = alpha;
-          sCtx.fillStyle = st.color;
-          sCtx.shadowBlur = 8;
-          sCtx.shadowColor = st.color;
-          sCtx.beginPath();
-          sCtx.arc(px, py, st.r, 0, Math.PI * 2);
-          sCtx.fill();
-          sCtx.restore();
-        }
-      }
-
-      if (Math.random() < 0.008) spawnMeteor();
-      for (let i = meteors.length - 1; i >= 0; i--) {
-        const m = meteors[i];
-        m.x += m.vx; m.y += m.vy; m.life -= 0.022;
-        if (m.life <= 0) { meteors.splice(i, 1); continue; }
-        sCtx.save();
-        sCtx.globalAlpha = m.life;
-        const grad = sCtx.createLinearGradient(m.x, m.y, m.x - m.vx * 6, m.y - m.vy * 6);
-        grad.addColorStop(0, m.color);
-        grad.addColorStop(1, "transparent");
-        sCtx.strokeStyle = grad;
-        sCtx.lineWidth = 2.2;
-        sCtx.beginPath();
-        sCtx.moveTo(m.x, m.y);
-        sCtx.lineTo(m.x - m.vx * 6, m.y - m.vy * 6);
-        sCtx.stroke();
-        sCtx.restore();
-      }
-
-      bCtx.clearRect(0, 0, W, H);
-      for (let i = 0; i < balloons.length; i++) {
-        const b = balloons[i];
-        b.y -= b.vy;
-        b.phase += b.swaySpeed;
-        drawBalloon(bCtx, b);
-        if (b.y < -b.r * 4) balloons[i] = createBalloon(false);
-      }
-
-      pCtx.clearRect(0, 0, W, H);
-      for (let i = sparks.length - 1; i >= 0; i--) {
-        const sp = sparks[i];
-        sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.08;
-        sp.life -= sp.decay;
-        if (sp.life <= 0) { sparks.splice(i, 1); continue; }
-        drawFourPointStar(pCtx, sp.x, sp.y, sp.r, sp.color, sp.life);
-      }
-
-      requestAnimationFrame(loop);
-    }
-
-    window.addEventListener("resize", initScene);
-    window.addEventListener("mousemove", e => {
-      pointerX = (e.clientX / W - 0.5) * 2;
-      pointerY = (e.clientY / H - 0.5) * 2;
+    openGiftBtn.addEventListener("click", openGiftModal);
+    closeGiftBtn.addEventListener("click", closeGiftModal);
+    giftModal.addEventListener("click", (e) => {
+      if (e.target === giftModal) closeGiftModal();
     });
-    window.addEventListener("pointerdown", e => spawnBurst(e.clientX, e.clientY, 28));
 
-    initScene();
-    loop();
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
   </script>
 </body>
 </html>
